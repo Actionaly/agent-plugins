@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "actionaly",
+  "displayName": "Actionaly",
+  "version": "0.2.2",
+  "description": "Review and manage school activities, forms, notifications, contacts, and conversations in Actionaly.",
+  "author": {
+    "name": "Actionaly",
+    "email": "support@actionaly.com",
+    "url": "https://actionaly.com/"
+  },
+  "homepage": "https://actionaly.com/",
+  "privacyPolicyUrl": "https://actionaly.com/privacy-policy/",
+  "termsOfServiceUrl": "https://actionaly.com/Actionaly%20Terms%20of%20Service%20-%20July%202023.pdf",
+  "license": "MIT",
+  "keywords": [
+    "actionaly",
+    "school communication",
+    "activities",
+    "forms",
+    "notifications",
+    "chat"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "repository": "https://github.com/Actionaly/agent-plugins"
+}

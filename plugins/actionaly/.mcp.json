@@ -1,0 +1,6 @@
+{
+  "actionaly-api": {
+    "type": "http",
+    "url": "https://mcp.actionaly.com/v1"
+  }
+}

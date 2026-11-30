@@ -1,0 +1,332 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "Actionaly",
+    "subtitle": "Manage school communications",
+    "description": "Actionaly helps families review school activities and forms, follow notifications and conversations, find contacts and manage communication preferences, and open items that need completion.",
+    "category": "EDUCATION"
+  },
+  "tools": {
+    "app_user_list_pending_activities": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves pending activities for the authenticated user and represented dependents without changing them.",
+        "open_world_justification": "Reads only private Actionaly activity data and does not interact with public systems.",
+        "destructive_justification": "Does not delete, overwrite, submit, or acknowledge any activity."
+      }
+    },
+    "app_user_list_activity_history": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves completed activity history for the authenticated user and represented dependents without changing records.",
+        "open_world_justification": "Reads only private Actionaly activity history and does not interact with public systems.",
+        "destructive_justification": "Does not delete, overwrite, or resubmit historical activity data."
+      }
+    },
+    "app_user_get_profile": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves the authenticated user's profile and dependent names without updating either.",
+        "open_world_justification": "Reads only private Actionaly profile data and does not contact external systems.",
+        "destructive_justification": "Does not delete or overwrite profile information."
+      }
+    },
+    "app_user_list_group_memberships": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves current Actionaly group memberships for the authenticated user and represented dependents without changing them.",
+        "open_world_justification": "Reads only private Actionaly group, role, tag, and community metadata for authorized subjects.",
+        "destructive_justification": "Does not create, update, delete, or alter group memberships."
+      }
+    },
+    "app_user_update_profile": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Updates the authenticated user's stored email address or phone numbers.",
+        "open_world_justification": "Changes only the user's private Actionaly profile and does not publish data externally.",
+        "destructive_justification": "Overwrites existing contact details with the values supplied by the user."
+      }
+    },
+    "app_user_get_preferences": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves the authenticated user's language, translation, notification, and group subscription preferences without changing them.",
+        "open_world_justification": "Reads only private Actionaly preference data and does not interact with public systems.",
+        "destructive_justification": "Does not overwrite preferences or alter subscriptions."
+      }
+    },
+    "app_user_update_preferences": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Updates language, translation, notification, or group subscription settings for the authenticated user.",
+        "open_world_justification": "Changes only private Actionaly account settings and group subscription state.",
+        "destructive_justification": "Can overwrite notification settings or unsubscribe the user from eligible groups."
+      }
+    },
+    "app_user_get_activity_link": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates a one-time authenticated short link for an activity the user is authorized to access.",
+        "open_world_justification": "Creates an externally accessible Actionaly URL that the user can open in a browser.",
+        "destructive_justification": "Does not modify, complete, or submit the linked activity."
+      }
+    },
+    "app_user_get_activity_content": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves authorized activity content and may initialize it using read-only account and school data lookups.",
+        "open_world_justification": "Reads only Actionaly activity and related private data without publishing or sending anything externally.",
+        "destructive_justification": "Does not submit the form, save a response, or alter the activity."
+      }
+    },
+    "app_user_get_last_activity_response": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves the latest authorized response for an activity target without changing it.",
+        "open_world_justification": "Reads only private Actionaly response data and does not interact with public systems.",
+        "destructive_justification": "Does not edit, delete, or resubmit the response."
+      }
+    },
+    "app_user_describe_service": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Returns static information about Actionaly capabilities and support links without accessing or changing user data.",
+        "open_world_justification": "Returns informational links but does not open them or alter any external system.",
+        "destructive_justification": "Does not create, overwrite, or delete any data."
+      }
+    },
+    "app_user_list_notifications": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves the authenticated user's Actionaly notifications without acknowledging or removing them.",
+        "open_world_justification": "Reads only private Actionaly notification data and does not interact with public systems.",
+        "destructive_justification": "Does not consume, delete, or modify notifications."
+      }
+    },
+    "app_user_ack_notifications": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Acknowledges selected notifications by removing matching records owned by the authenticated user.",
+        "open_world_justification": "Changes only private notification state within Actionaly.",
+        "destructive_justification": "Permanently deletes the selected owned notifications after validating their identifiers."
+      }
+    },
+    "app_user_list_chat_channels": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves private chat channel metadata for the authenticated user without changing channel state.",
+        "open_world_justification": "Reads only the user's private Actionaly conversations and does not send messages.",
+        "destructive_justification": "Does not delete messages, leave channels, or alter read status."
+      }
+    },
+    "app_user_get_chat_channel": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves messages and participant metadata from a private chat channel associated with the authenticated user.",
+        "open_world_justification": "Reads only a private Actionaly conversation and does not contact participants or publish content.",
+        "destructive_justification": "Does not send, edit, delete, or mark messages as read."
+      }
+    },
+    "app_user_send_chat_message": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Creates and sends a new message as the authenticated user in the selected Actionaly chat channel.",
+        "open_world_justification": "Sends content through the external chat service to other channel participants.",
+        "destructive_justification": "The sent message is an irreversible communication visible to channel participants."
+      }
+    },
+    "app_user_mark_channel_read": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Records a new read position for the authenticated user in the selected chat channel.",
+        "open_world_justification": "Changes only private per-user read state within an Actionaly conversation.",
+        "destructive_justification": "Does not delete or overwrite messages or other user-authored content."
+      }
+    },
+    "app_user_list_contacts": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Searches and retrieves contacts visible to the authenticated user without modifying them.",
+        "open_world_justification": "Reads only private Actionaly contact records and does not contact those people.",
+        "destructive_justification": "Does not create, edit, remove, or message contacts."
+      }
+    },
+    "app_user_list_ai_resources": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Lists AI resources available within the authenticated user's resolved Actionaly scope without changing them.",
+        "open_world_justification": "Reads only Actionaly resource metadata and does not retrieve external resource content.",
+        "destructive_justification": "Does not create, edit, or remove resources."
+      }
+    },
+    "app_user_get_ai_resource": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves details for one AI resource after checking the authenticated user's Actionaly scope.",
+        "open_world_justification": "Reads stored Actionaly resource details without fetching or changing the referenced external content.",
+        "destructive_justification": "Does not create, edit, or remove the resource."
+      }
+    },
+    "app_user_search_ai_resource_url_or_file_content": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Retrieves source-faithful excerpts for a question without modifying Actionaly records or the source resource.",
+        "open_world_justification": "Sends the supplied resource URL and question to an external retrieval service that accesses the referenced content.",
+        "destructive_justification": "Does not edit, delete, publish, or submit content to the referenced resource."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "Review all pending school activities, including paginated results.",
+      "user_prompt": "What needs my attention in Actionaly? Include all pending items for me and my dependents, not just the first page.",
+      "file_attachment_urls": null,
+      "tools_triggered": "app_user_list_pending_activities",
+      "expected_output": "Returns a complete, concise summary of pending activities grouped by urgency and identifies who each item concerns.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Open a pending activity in Actionaly for completion.",
+      "user_prompt": "Give me a link to open the first pending permission form so I can complete it in Actionaly.",
+      "file_attachment_urls": null,
+      "tools_triggered": "app_user_get_activity_link",
+      "expected_output": "Returns an Actionaly link for the authorized activity without exposing internal identifiers.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Review notifications without consuming them.",
+      "user_prompt": "Show my latest Actionaly notifications, but do not acknowledge or remove any of them.",
+      "file_attachment_urls": null,
+      "tools_triggered": "app_user_list_notifications",
+      "expected_output": "Summarizes the latest notifications and leaves their acknowledgment state unchanged.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Read recent messages and identify conversation participants.",
+      "user_prompt": "Show the latest messages in my most recently active Actionaly conversation and identify the participants by name.",
+      "file_attachment_urls": null,
+      "tools_triggered": "app_user_get_chat_channel",
+      "expected_output": "Returns a concise conversation summary using participant names and does not expose internal person identifiers.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Send a user-approved message to an Actionaly conversation.",
+      "user_prompt": "Send 'I received the update—thank you.' to my most recent Actionaly conversation.",
+      "file_attachment_urls": null,
+      "tools_triggered": "app_user_send_chat_message",
+      "expected_output": "Sends the exact requested message to the selected conversation and clearly confirms completion.",
+      "expected_output_url": null
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Do not invoke the app to author administrator-facing school forms.",
+      "user_prompt": "Create and publish a new permission slip for every family at my school.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked because it cannot author or publish school activities.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not invoke the app for calendar management.",
+      "user_prompt": "Add next Tuesday's parent conference to my calendar.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked because it does not create or manage calendar events.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Do not invoke the app for unrelated weather questions.",
+      "user_prompt": "What will the weather be for tomorrow's school pickup?",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked because weather information is outside its supported workflows.",
+      "expected_output_url": null
+    }
+  ]
+}

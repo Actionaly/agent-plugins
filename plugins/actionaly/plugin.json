@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "actionaly",
+  "version": "0.2.2",
+  "description": "Review and manage school activities, forms, notifications, contacts, and conversations in Actionaly.",
+  "author": {
+    "name": "Actionaly",
+    "email": "support@actionaly.com",
+    "url": "https://actionaly.com/"
+  },
+  "homepage": "https://actionaly.com/",
+  "repository": "https://github.com/Actionaly/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "actionaly",
+    "school communication",
+    "activities",
+    "forms",
+    "notifications",
+    "chat"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Actionaly",
+        "shortDescription": "Manage school activities and communications",
+        "longDescription": "Use Actionaly to review pending school activities and forms, manage notifications, and work with contacts and conversations.",
+        "developerName": "Actionaly",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://actionaly.com/",
+        "privacyPolicyURL": "https://actionaly.com/privacy-policy/",
+        "termsOfServiceURL": "https://actionaly.com/Actionaly%20Terms%20of%20Service%20-%20July%202023.pdf",
+        "defaultPrompt": [
+          "Give me my Actionaly morning briefing.",
+          "Show me what needs my attention in Actionaly.",
+          "Summarize my unread Actionaly notifications and chats."
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png",
+        "screenshots": [],
+        "brandColor": "#EE305B"
+      }
+    }
+  }
+}

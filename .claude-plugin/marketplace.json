@@ -1,0 +1,19 @@
+{
+  "name": "actionaly",
+  "owner": {
+    "name": "Actionaly",
+    "email": "support@actionaly.com",
+    "url": "https://actionaly.com/"
+  },
+  "metadata": {
+    "description": "Actionaly plugins: school activities, forms, notifications and conversations for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "actionaly",
+      "source": "./plugins/actionaly",
+      "description": "Review and manage school activities, forms, notifications, contacts, and conversations in Actionaly.",
+      "category": "productivity"
+    }
+  ]
+}
