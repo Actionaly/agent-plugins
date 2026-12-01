@@ -47,6 +47,10 @@ node scripts/check-manifests.mjs
 
 CI runs the same check on every push and pull request. It also rejects dev-only endpoints (local machines, tunnels, QA) and database IDs.
 
+## Security
+
+Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License and terms
 
 The files in this repository are released under the [MIT License](LICENSE), Copyright (c) 2026 Actionaly, Inc.
