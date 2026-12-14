@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 // Checks that every plugin's manifests agree across Agent Plugins (root
 // plugin.json + mcp.json), Claude Code (.claude-plugin/plugin.json + .mcp.json)
-// and Codex (.codex-plugin/plugin.json), and that both marketplaces list
-// exactly the plugins in ./plugins. No dependencies; run with `node`.
+// and Codex (.codex-plugin/plugin.json), that an MCP Registry server.json, when
+// present, matches them, and that both marketplaces list exactly the plugins
+// in ./plugins. No dependencies; run with `node`.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
 const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
+const SERVER_SCHEMA = 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json';
+// Namespace verified for the MCP Registry through a DNS TXT record on actionaly.com.
+const REGISTRY_NAMESPACE = 'com.actionaly';
+const SERVER_NAME_RE = /^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/;
 const PORTABLE_KEYS = new Set([
   '$schema', 'name', 'version', 'description', 'author', 'homepage',
   'repository', 'license', 'keywords', 'extensions',
@@ -33,6 +38,47 @@ const readJson = (path) => {
     return null;
   }
 };
+// MCP Registry server.json: must stay in sync with the plugin manifests and
+// within the registry's limits (https://registry.modelcontextprotocol.io/).
+function checkServerJson(server, portable, portableServers, at) {
+  const file = at('server.json');
+  if (server.$schema !== SERVER_SCHEMA) fail(`${file}: $schema must be ${SERVER_SCHEMA}`);
+  const name = server.name ?? '';
+  if (!SERVER_NAME_RE.test(name) || name.length < 3 || name.length > 200) fail(`${file}: invalid name "${name}"`);
+  if (name.split('/')[0] !== REGISTRY_NAMESPACE) fail(`${file}: name must be in the ${REGISTRY_NAMESPACE} namespace`);
+  if (server.version !== portable.version) fail(`${file}: version "${server.version}" != plugin.json "${portable.version}"`);
+  if (server.description !== portable.description) fail(`${file}: description differs from plugin.json`);
+  if (!server.description || server.description.length > 100) fail(`${file}: description must be 1 to 100 characters`);
+  if (server.title !== undefined && (!server.title || server.title.length > 100)) fail(`${file}: title must be 1 to 100 characters`);
+  if (server.websiteUrl !== portable.homepage) fail(`${file}: websiteUrl differs from plugin.json homepage`);
+  if (server.repository?.url !== portable.repository || !server.repository?.source) {
+    fail(`${file}: repository.url must be plugin.json repository, with a source`);
+  }
+  if (server.packages) fail(`${file}: packages is not expected; the plugin only ships a remote server`);
+
+  const remoteUrls = (server.remotes ?? []).map((r) => {
+    if (r.type !== 'streamable-http') fail(`${file}: remote type must be "streamable-http"`);
+    if (!/^https:\/\/\S+$/.test(r.url ?? '')) fail(`${file}: remote url must be https`);
+    return r.url;
+  }).sort();
+  const pluginUrls = Object.values(portableServers).map((s) => s.url).sort();
+  if (!remoteUrls.length || JSON.stringify(remoteUrls) !== JSON.stringify(pluginUrls)) {
+    fail(`${file}: remotes must list exactly the mcp.json server URLs`);
+  }
+
+  // Icons served from this repo's main branch must exist in the checkout.
+  const rawPrefix = `${portable.repository.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/main/`;
+  for (const icon of server.icons ?? []) {
+    if (!/^https:\/\//.test(icon.src ?? '') || icon.src.length > 255) fail(`${file}: icon src must be an https URL of at most 255 characters`);
+    else if (icon.src.startsWith(rawPrefix) && !existsSync(join(ROOT, icon.src.slice(rawPrefix.length)))) {
+      fail(`${file}: icon ${icon.src} has no matching file in the repo`);
+    }
+  }
+
+  const size = Buffer.byteLength(JSON.stringify(server));
+  if (size > 4096) fail(`${file}: ${size} bytes, the registry accepts at most 4096`);
+}
+
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   if (f === '.git' || f === 'node_modules' || f === '.claude') return [];
   const p = join(dir, f);
@@ -98,6 +144,12 @@ for (const name of plugins) {
   }
   for (const id of Object.keys(dotMcp)) {
     if (!portableServers[id]) fail(`${at('mcp.json')}: server "${id}" missing`);
+  }
+
+  // Optional MCP Registry entry (published by scripts/publish-mcp-registry.sh).
+  if (existsSync(join(dir, 'server.json'))) {
+    const server = readJson(join(dir, 'server.json'));
+    if (server) checkServerJson(server, portable, portableServers, at);
   }
 
   const skillsDir = join(dir, 'skills');

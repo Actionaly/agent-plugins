@@ -2,3 +2,4 @@
 .claude/
 *.plugin
 node_modules/
+*.pem
