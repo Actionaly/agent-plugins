@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.actionaly/actionaly",
+  "title": "Actionaly",
+  "description": "Review and manage school activities, forms, notifications, contacts, and conversations in Actionaly.",
+  "version": "0.2.2",
+  "websiteUrl": "https://actionaly.com/",
+  "repository": {
+    "url": "https://github.com/Actionaly/agent-plugins",
+    "source": "github",
+    "id": "1479082297",
+    "subfolder": "plugins/actionaly"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Actionaly/agent-plugins/main/plugins/actionaly/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.actionaly.com/v1"
+    }
+  ]
+}

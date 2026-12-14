@@ -32,6 +32,7 @@ The plugin ships three manifest sets so every client finds the one it reads:
 | `plugin.json`, `mcp.json` | Agent Plugins clients and Codex (Codex settings live under `extensions["com.openai"]`) |
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude Code |
 | `.codex-plugin/plugin.json` | Older Codex versions (compatibility fallback) |
+| `server.json` | The [MCP Registry](https://registry.modelcontextprotocol.io/), as `com.actionaly/actionaly` (the MCP server only, not the skills) |
 
 Marketplaces: `.claude-plugin/marketplace.json` (Claude Code) and `.agents/plugins/marketplace.json` (Codex).
 
@@ -46,6 +47,28 @@ node scripts/check-manifests.mjs
 ```
 
 CI runs the same check on every push and pull request. It also rejects dev-only endpoints (local machines, tunnels, QA) and database IDs.
+
+## Publishing to the MCP Registry
+
+The registry entry is `plugins/actionaly/server.json`. The `com.actionaly` namespace is proven with an Ed25519 key whose public half is a TXT record on the `actionaly.com` apex. Requires OpenSSL 3, Node and `dig`.
+
+One-time setup:
+
+```
+scripts/publish-mcp-registry.sh --keygen /secure/path/mcp-registry-key.pem
+```
+
+Add the printed TXT record to `actionaly.com`, and store the key in the team's secret store. Never commit it (`*.pem` is git-ignored).
+
+Each release, after the version bump is merged to `main`:
+
+```
+export MCP_REGISTRY_KEY_FILE=/secure/path/mcp-registry-key.pem
+scripts/publish-mcp-registry.sh --dry-run   # checks manifests and validates, no login
+scripts/publish-mcp-registry.sh             # asks before publishing
+```
+
+The script downloads a pinned `mcp-publisher` (`MCP_PUBLISHER_VERSION`) and checks its checksum. It refuses a version that is already published, checks the TXT record, then logs in, publishes and confirms the entry. Published versions cannot be edited, and they can only be hidden, not removed. `--txt-record` prints the record for an existing key and checks that DNS serves it.
 
 ## Security
 
